@@ -27,11 +27,13 @@ const css=`
 .kc-arc text{fill:#ffffff;font:800 9px/1 var(--sans,system-ui);letter-spacing:.22em;text-transform:uppercase}
 .kc-room .kc-x{position:absolute;translate:-50% -50%}
 /* cartes */
-.kc-c{position:relative;width:var(--cw);height:calc(var(--cw)*1.4);flex:none;perspective:600px;display:inline-block}
+.kc-c{position:relative;width:var(--cw);height:calc(var(--cw)*1.45);flex:none;perspective:600px;display:inline-block}
 .kc-c .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,0,1)}
 .kc-c .f,.kc-c .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:calc(var(--cw)*.1);overflow:hidden;box-shadow:0 calc(var(--cw)*.04) calc(var(--cw)*.1) #0007}
 .kc-c .f{background:#fbfbf8;color:#17171f;border:1px solid #d9dbe0}
 .kc-c .f.r{color:#d62839}
+.kc-c .f.img{border:0;background:#fff;border-radius:calc(var(--cw)*.075)}
+.kc-c .f.img img{display:block;width:100%;height:100%;padding:3% 3.5%;box-sizing:border-box;pointer-events:none;-webkit-user-drag:none}
 .kc-c .f i{position:absolute;font-style:normal;font-weight:800;font-family:var(--sans,system-ui);line-height:.9;text-align:center}
 .kc-c .f .tl{left:7%;top:5%;font-size:calc(var(--cw)*.26)}
 .kc-c .f .tl small{display:block;font-size:calc(var(--cw)*.2)}
@@ -40,10 +42,11 @@ const css=`
 .kc-c .f .ct{left:0;right:0;top:50%;translate:0 -50%;font-size:calc(var(--cw)*.62)}
 .kc-c .f.pic .ct{font:800 calc(var(--cw)*.42)/1 var(--display,system-ui);}
 .kc-c .f.pic .ct small{display:block;font-size:calc(var(--cw)*.32);margin-top:2%}
-.kc-c .b{transform:rotateY(180deg);background:var(--vback,#23262d);border:calc(var(--cw)*.045) solid #17171f}
-.kc-c .b:before{content:"";position:absolute;inset:7%;border-radius:calc(var(--cw)*.07);border:calc(var(--cw)*.025) solid #ffffff55;
-  background:repeating-linear-gradient(45deg,#ffffff1c 0 calc(var(--cw)*.05),transparent 0 calc(var(--cw)*.1)),repeating-linear-gradient(-45deg,#ffffff14 0 calc(var(--cw)*.05),transparent 0 calc(var(--cw)*.1))}
-.kc-c .b:after{content:"K";position:absolute;left:50%;top:50%;translate:-50% -50%;width:42%;aspect-ratio:1;border-radius:50%;background:#17171f;color:#fff;display:grid;place-items:center;font:800 calc(var(--cw)*.24)/1 var(--display,system-ui);box-shadow:0 0 0 calc(var(--cw)*.03) #ffffff66}
+.kc-c .b{transform:rotateY(180deg);background:#f6f2e7;border:1px solid #00000040}
+/* dos style gravure, une seule encre : le dessin (cartes/dos.svg) sert de masque, l'encre prend la couleur choisie dans Ma Vie */
+.kc-c .b:before{content:"";position:absolute;inset:4.5% 5.5%;background:var(--vback,#23262d);-webkit-mask:url(cartes/dos.svg) center/100% 100% no-repeat;mask:url(cartes/dos.svg) center/100% 100% no-repeat}
+.kc-c{container-type:size}
+@container (max-width:72px){.kc-c .b:before{-webkit-mask-image:url(cartes/dos-petit.svg);mask-image:url(cartes/dos-petit.svg)}}
 .kc-c.down .in{transform:rotateY(180deg)}
 .kc-c.hi .f{box-shadow:0 0 0 calc(var(--cw)*.05) #ffd84a,0 0 calc(var(--cw)*.4) #ffd84a}
 .kc-c.lo{filter:brightness(.55) saturate(.6)}
@@ -87,10 +90,126 @@ const css=`
 .kc-pot{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.4);z-index:1}
 .kc-pot b{font:800 max(12px,calc(var(--u)*1.5))/1 var(--sans,system-ui);color:#fff;background:#0009;border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*1.1)}
 .kc-slots{display:flex;gap:calc(var(--u)*.7)}
-.kc-slot{width:var(--cw);height:calc(var(--cw)*1.4);border-radius:calc(var(--cw)*.1);border:2px dashed #ffffff33}
+.kc-slot{width:var(--cw);height:calc(var(--cw)*1.45);border-radius:calc(var(--cw)*.1);border:2px dashed #ffffff33}
 .kc-shoe{width:calc(var(--u)*9);height:calc(var(--u)*7);border-radius:calc(var(--u)*1.2);background:linear-gradient(#3a2a1a,#1d140b);box-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.4) #000a;display:grid;place-items:center;rotate:-8deg}
 .kc-shoe .kc-c{--cw:calc(var(--u)*5);rotate:90deg}
 .kc-deck .kc-c{--cw:calc(var(--u)*4.4)}
+.kc-dealer{display:flex;align-items:center;gap:calc(var(--u)*1)}
+/* ===== Poker : table ovale, grandes photos ===== */
+.kc-pk .kc-felt{left:10%;right:10%;top:14%;height:62%;border-radius:999px;border:calc(var(--u)*1.7) solid var(--edge);box-shadow:inset 0 0 calc(var(--u)*6) #0008,0 calc(var(--u)*1.4) calc(var(--u)*3.5) #000c,0 0 0 calc(var(--u)*.35) #0006,0 0 calc(var(--u)*4) var(--glow)}
+.kc-pk .kc-line{position:absolute;inset:calc(var(--u)*2.4);border-radius:999px;border:2px solid #ffffff1f;pointer-events:none}
+.kc-pk .kc-logo{position:absolute;left:50%;top:76%;translate:-50% -50%;font:800 max(10px,calc(var(--u)*1.1))/1 var(--display,system-ui);letter-spacing:.3em;text-transform:uppercase;color:#ffffff22;white-space:nowrap;pointer-events:none}
+.kc-pk .kc-logs{display:none}
+.kc-croup{position:absolute;left:50%;top:17.6%;translate:-50% -100%;z-index:1;pointer-events:none}
+.kc-dimg{display:block;width:calc(var(--u)*11.5);height:auto;filter:brightness(.9) saturate(.85);-webkit-user-drag:none}
+.kc-cimg{display:block;width:calc(var(--u)*7.6);height:calc(var(--u)*8.4);border-radius:calc(var(--u)*1.4) calc(var(--u)*1.4) calc(var(--u)*.6) calc(var(--u)*.6);background:#0000004d center top/cover no-repeat;box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.6) #000a;overflow:hidden;border:calc(var(--u)*.25) solid #ffffff2a}
+.kc-cimg svg{width:100%;height:100%;display:block}
+.kc-pk .kc-deck .kc-c{--cw:calc(var(--u)*3.6);rotate:12deg}
+.kc-ps{width:auto;gap:0;z-index:3}
+.kc-ps .kc-pl{flex-direction:column;gap:calc(var(--u)*.3);padding:calc(var(--u)*.4);border-radius:calc(var(--u)*1.2);background:#000000b8;width:calc(var(--u)*8.6);box-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.4) #0009}
+.kc-ps.me .kc-pl{width:calc(var(--u)*9.6)}
+.kc-ps .nm{font:800 max(11px,calc(var(--u)*1.25))/1.1 var(--sans,system-ui);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kc-ps .ch{font:800 max(11px,calc(var(--u)*1.25))/1 var(--sans,system-ui);color:#ffd84a}
+.kc-ps .kc-ring{border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*.3)}
+.kc-ps .kc-ring .avi{width:calc(var(--u)*6.8);height:calc(var(--u)*6.8);border-radius:calc(var(--u)*.75);font-size:calc(var(--u)*3)}
+.kc-ps.me .kc-ring .avi{width:calc(var(--u)*7.8);height:calc(var(--u)*7.8)}
+.kc-ps.fold .kc-pl,.kc-ps.out .kc-pl{opacity:.5;filter:grayscale(1)}
+.kc-ps.winner .kc-pl{border-color:#ffd84a;box-shadow:0 0 0 calc(var(--u)*.3) #ffd84a77,0 0 calc(var(--u)*4) #ffd84a88}
+.kc-act{position:absolute;left:50%;top:calc(var(--u)*-1.4);translate:-50% 0;font:800 max(10px,calc(var(--u)*1.05))/1 var(--sans,system-ui);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:calc(var(--u)*.35) calc(var(--u)*.8);border-radius:999px;background:#17171f;color:#ffd84a;border:1px solid #ffd84a88;z-index:4}
+.kc-act.l{color:#ffd0cb;background:#5a1410;border-color:#ff5a4d}
+.kc-act.f{color:#c9ccd3;border-color:#ffffff44}
+.kc-act.w{color:#17171f;background:#ffd84a;border-color:#ffd84a}
+.kc-pc{display:flex;z-index:2}
+.kc-pc .kc-c+.kc-c{margin-left:calc(var(--cw)*-.45)}
+.kc-pc .kc-c:first-child{rotate:-7deg}.kc-pc .kc-c:last-child{rotate:7deg}
+.kc-pc.me .kc-c+.kc-c{margin-left:calc(var(--cw)*-.3)}
+.kc-pc.fold{opacity:.4}
+.kc-mine{font:800 max(11px,calc(var(--u)*1.25))/1 var(--sans,system-ui);color:#fff;background:#0b1812d9;border:1px solid #ffd84a99;border-radius:999px;padding:calc(var(--u)*.45) calc(var(--u)*1.2);white-space:nowrap;z-index:2}
+/* barre de commandes en bas */
+.kc-pk .kc-ctl{bottom:1.5%;flex-direction:column;align-items:center;gap:calc(var(--u)*.8);max-width:98%}
+.kc-pk .kc-ctl .msg{white-space:nowrap;padding:calc(var(--u)*.45) calc(var(--u)*1)}
+/* barre d'actions : trois gros boutons, minuteur en haut */
+.kc-bar{position:relative;display:flex;align-items:stretch;gap:calc(var(--u)*.6);padding:calc(var(--u)*.6);background:linear-gradient(#0d1317f2,#05080af2);border:1px solid #ffffff24;border-radius:calc(var(--u)*1.6);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*2) #000b,inset 0 1px 0 #ffffff14;overflow:hidden;animation:kcbarin .45s var(--ease,ease) both}
+.kc-tbar{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#ffd84a,#ffb43a);transform-origin:left;transition:transform 1s linear;pointer-events:none}
+.kc-tbar.low{background:#ff5a4d}
+.kc-tip{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;padding:0 calc(var(--u)*1) 0 calc(var(--u)*.6);color:#cfd5da;font:700 max(11px,calc(var(--u)*1.05))/1.15 var(--sans,system-ui);white-space:nowrap;border-right:1px solid #ffffff1c}
+.kc-tip b{color:#fff;font-weight:800}
+.kc-tip small{font:800 max(12px,calc(var(--u)*1.5))/1 var(--display,system-ui);color:#ffd84a}
+.kc-tip small b{color:inherit}
+.kc-a{--c:#2b3440;position:relative;display:flex;align-items:center;gap:calc(var(--u)*.7);min-width:calc(var(--u)*13);padding:calc(var(--u)*.9) calc(var(--u)*1.4);border:0;border-radius:calc(var(--u)*1.1);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c));color:#fff;cursor:pointer;font:800 max(12px,calc(var(--u)*1.35))/1 var(--sans,system-ui);white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff33,0 calc(var(--u)*.3) 0 color-mix(in srgb,var(--c) 60%,#000);transition:transform .15s var(--ease,ease),filter .15s}
+.kc-a:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.kc-a:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #ffffff33}
+.kc-a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.kc-a svg{width:max(16px,calc(var(--u)*1.9));height:max(16px,calc(var(--u)*1.9));flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.kc-a b{flex:1;text-align:left}
+.kc-a small{font:800 max(9px,calc(var(--u)*.85))/1 var(--sans,system-ui);opacity:.75;border:1px solid currentColor;border-radius:4px;padding:2px 4px}
+.kc-a.fold{--c:#b3262f}
+.kc-a.call{--c:#2559c4}
+.kc-a.raise{--c:#e5b52e;color:#1b1503}
+.kc-a.alt{--c:#3a4452}
+.kc-a.violet{--c:#6a3fb5}
+.kc-a:disabled{opacity:.4;cursor:default;filter:none;transform:none}
+.kc-bar .kc-pick{gap:calc(var(--u)*.4);padding:0 calc(var(--u)*.4)}
+.kc-bar .kc-pick .kc-chip{width:calc(var(--u)*3.9);height:calc(var(--u)*3.9)}
+.kc-a.raise.on{box-shadow:0 0 0 2px #fff,0 0 calc(var(--u)*2) #ffd84a99}
+/* fenêtre de relance */
+.kc-rpop{position:absolute;right:1.5%;bottom:13%;z-index:8;width:calc(var(--u)*19);min-width:170px;display:flex;flex-direction:column;gap:calc(var(--u)*.8);padding:calc(var(--u)*1.1) calc(var(--u)*1.3);background:linear-gradient(#141b20f7,#0a0f12f7);border:1px solid #ffd84a55;border-radius:calc(var(--u)*1.4);box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) #000c;color:#fff;animation:kcpop .35s var(--ease,ease) both}
+.kc-rpop .hd{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:700 max(12px,calc(var(--u)*1.15))/1 var(--sans,system-ui);color:#cfd5da}
+.kc-rpop .hd b{font:800 max(20px,calc(var(--u)*2.6))/1 var(--display,system-ui);color:#ffd84a}
+.kc-rpop input{width:100%;accent-color:#ffd84a;margin:0;padding:0;height:auto;min-height:0;border:0;background:none}
+.kc-rpop .pre{display:flex;flex-direction:column;gap:calc(var(--u)*.45)}
+.kc-rpop .pre button{flex:1;font:800 max(11px,calc(var(--u)*1.05))/1 var(--sans,system-ui);background:#ffffff14;color:#fff;border:1px solid #ffffff33;border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.6) 0;cursor:pointer}
+.kc-rpop .pre button.on{background:#ffd84a;color:#17171f;border-color:#ffd84a}
+.kc-rpop .ft{display:flex;flex-direction:column-reverse;gap:calc(var(--u)*.45)}
+.kc-rpop .ft button{flex:1;font:800 max(12px,calc(var(--u)*1.2))/1 var(--sans,system-ui);border:0;border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.8) 0;cursor:pointer}
+.kc-rpop .ft small{font-weight:700;opacity:.6;margin-left:4px;font-size:.8em}
+.kc-rpop .ft .no{background:#ffffff1a;color:#fff}
+.kc-rpop .ft .ok{background:#ffd84a;color:#17171f}
+@keyframes kcbarin{from{opacity:0;transform:translateY(12px)}}
+@keyframes kcpop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+/* coucher : cartes jetées, effet tapis */
+.kc-pc.gone{visibility:hidden}
+.kc-vig{position:fixed;pointer-events:none;z-index:60;border-radius:0;box-shadow:inset 0 0 0 3px #ff5a4d,inset 0 0 calc(var(--u,9px)*14) #ff3b2fa0;animation:kcvig 1.5s ease-out both}
+@keyframes kcvig{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+/* téléphone en paysage : tout plus compact */
+@media (max-height:520px){
+  .kc-pk .kc-ctl{bottom:1%;gap:6px}
+  .kc-pk .kc-ctl .msg{font-size:11px;padding:4px 8px}
+  .kc-bar{padding:4px;gap:4px;border-radius:12px}
+  .kc-tip{font-size:10px;padding:0 6px}.kc-tip small{font-size:12px}
+  .kc-a{min-width:0;padding:6px 10px;font-size:11px;gap:5px;border-radius:9px}
+  .kc-a svg{width:13px;height:13px}.kc-a small{display:none}
+  .kc-rpop{width:150px;min-width:0;padding:6px 8px;gap:4px;bottom:15%}
+  .kc-rpop .pre{display:grid;grid-template-columns:1fr 1fr}
+  .kc-rpop .hd b{font-size:16px}.kc-rpop .pre button,.kc-rpop .ft button{font-size:10px;padding:5px 0}
+  .kc-rpop .ft small{display:none}
+  .kc-pk .kc-info .pill.me{display:none}
+  .kc-pk .kc-info .pill,.kc-room .kc-util .btn{font-size:10px;padding:4px 8px}
+  .kc-ps .nm,.kc-ps .ch{font-size:10px}
+  .kc-act{font-size:9px;padding:2px 6px;top:-10px}
+}
+/* le lecteur de musique du site ne doit pas couvrir la barre d'actions */
+body.kcon #kvlofi{top:calc(56px + env(safe-area-inset-top,0px));bottom:auto}
+/* écran étroit (blackjack en portrait) : la barre passe sur deux lignes */
+@media (max-width:699px){
+  .kc-room .kc-ctl{left:2%;right:2%;translate:0 0;max-width:none}
+  .kc-bar{flex-wrap:wrap;justify-content:center;padding:5px;gap:5px;border-radius:12px;width:100%;box-sizing:border-box}
+  .kc-bar>*{flex-shrink:0}
+  .kc-tip{border:0;flex-direction:row;align-items:center;gap:8px;font-size:11px}.kc-tip small{font-size:13px}
+  .kc-a{min-width:0;padding:7px 11px;font-size:12px;gap:5px;border-radius:9px}
+  .kc-a svg{width:14px;height:14px}.kc-a small{display:none}
+  .kc-bar .kc-pick .kc-chip{width:34px;height:34px;font-size:10px}
+}
+/* téléphone tenu droit : on demande de le tourner */
+.kc-rot{display:none}
+@media (orientation:portrait) and (max-width:699px){
+  .kc-pk .kc-rot{display:flex;position:absolute;inset:0;z-index:50;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#07120df2;color:#fff;font:600 15px/1.4 var(--sans,system-ui)}
+  .kc-pk .kc-rot svg{width:72px;height:72px;color:#ffd84a;animation:kcrot 2.4s var(--ease,ease) infinite}
+  .kc-pk .kc-rot b{font:800 20px/1.2 var(--display,system-ui)}
+}
+@keyframes kcrot{0%,20%{rotate:0deg}55%,80%{rotate:-90deg}100%{rotate:0deg}}
+@media(prefers-reduced-motion:reduce){.kc-rot svg,.kc-bar,.kc-rpop,.kc-vig{animation:none!important}.kc-tbar{transition:none}}
+@media(max-width:699px){.kc-arc{left:4%;right:4%}}
 .kc-info{position:absolute;left:1.2%;top:2%;z-index:5;display:flex;gap:calc(var(--u)*.8);align-items:center;flex-wrap:wrap}
 .kc-info .pill{font:800 max(11px,calc(var(--u)*1.15))/1 var(--sans,system-ui);background:#000a;color:#fff;border:1px solid #ffffff33;border-radius:999px;padding:calc(var(--u)*.5) calc(var(--u)*1.1)}
 .kc-info .pill.me{background:#ffd84a;color:#17171f;border-color:#ffd84a}
@@ -100,9 +219,22 @@ const css=`
 .kc-logs div{border-bottom:1px solid #ffffff1a;padding:2px 0}
 /* commandes */
 .kc-ctl{position:absolute;left:50%;bottom:2.5%;translate:-50% 0;z-index:7;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.7);max-width:96%}
-body.kcon main#v-bj,body.kcon main#v-pk{max-width:min(1280px,98vw)}
+/* plein écran pendant la partie (comme Ma Vie sur téléphone) : la table prend tout l'écran */
+body.kcon{overflow:hidden;overscroll-behavior:none}
+body.kcon header.top,body.kcon #live,body.kcon #gcB,body.kcon #mtabs{display:none!important}
+body.kcon main#v-bj,body.kcon main#v-pk{position:fixed;inset:0;max-width:none;margin:0;padding:0;z-index:10;overflow:hidden;background:#07120d}
+body.kcon main#v-bj>.back,body.kcon main#v-bj>h1,body.kcon main#v-pk>.back,body.kcon main#v-pk>h1{display:none}
+body.kcon #bjBody,body.kcon #pkBody,body.kcon .kc-wrap{position:absolute;inset:0}
+body.kcon .kc-room{position:absolute;inset:0;border-radius:0}
+body.kcon #bjMsg,body.kcon #pkMsg{position:fixed;left:50%;top:calc(56px + env(safe-area-inset-top,0px));translate:-50% 0;margin:0;z-index:90;min-height:0;background:#000d;color:#fff;padding:4px 14px;border-radius:12px;max-width:92vw;text-align:center}
+body.kcon #bjMsg:empty,body.kcon #pkMsg:empty{display:none}
+.kc-room .kc-util .btn.ic{padding:calc(var(--u)*.4) calc(var(--u)*.7);display:inline-flex;align-items:center}
+@media(max-width:699px){.kc-room .kc-util .btn.ic{display:none}}
+.kc-room .kc-util .btn.ic svg{width:max(14px,calc(var(--u)*1.5));height:max(14px,calc(var(--u)*1.5))}
 .kc-room .kc-ctl .msg{min-height:0;margin:0;font:800 max(12px,calc(var(--u)*1.3))/1.3 var(--sans,system-ui);color:#fff;background:#0b1812e8;border:1px solid #ffffff33;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.5) calc(var(--u)*1.4);text-align:center}
 .kc-ctl .msg b{color:#ffd84a}
+.kc-room .kc-ctl .btn.alt{background:#0b1812e0;color:#fff;border-color:#ffffff44}
+.kc-room .kc-ctl .btn.alt:disabled{opacity:.45}
 .kc-ctl .row{display:flex;gap:calc(var(--u)*.7);flex-wrap:wrap;justify-content:center;margin:0}
 .kc-ctl .btn{font-size:max(13px,calc(var(--u)*1.4));padding:calc(var(--u)*.8) calc(var(--u)*1.8);box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1.2) #0008}
 .kc-ctl .btn.go{background:#ffd84a;border-color:#ffd84a;color:#17171f}
@@ -158,6 +290,10 @@ function stack(amount){
 function card(c,key,cls){
   const k=key?' data-ck="'+key+'" data-cv="'+(c||'')+'"':'';
   if(!c)return'<span class="kc-c down'+(cls?' '+cls:'')+'"'+k+'><span class="in"><span class="f"></span><span class="b"></span></span></span>';
+  // vraies cartes à jouer (« Vector Playing Cards » de Byron Knoll, domaine public : voir cartes/SOURCE.txt)
+  return'<span class="kc-c'+(cls?' '+cls:'')+'"'+k+'><span class="in"><span class="f img"><img src="cartes/'+c+'.webp" alt="'+RK(c[0])+' '+SUIT[c[1]]+'" draggable="false"></span><span class="b"></span></span></span>'}
+function cardTxt(c,key,cls){ // ancienne carte dessinée (gardée au cas où)
+  const k=key?' data-ck="'+key+'" data-cv="'+(c||'')+'"':'';
   const r=c[0],s=c[1],red=RED[s],pic='JQK'.includes(r);
   const ct=pic?'<i class="ct">'+({J:'V',Q:'D',K:'R'}[r])+'<small>'+SUIT[s]+'</small></i>':'<i class="ct">'+SUIT[s]+'</i>';
   return'<span class="kc-c'+(cls?' '+cls:'')+'"'+k+'><span class="in"><span class="f'+(red?' r':'')+(pic?' pic':'')+'"><i class="tl">'+RK(r)+'<small>'+SUIT[s]+'</small></i>'+ct+'<i class="br">'+RK(r)+'<small>'+SUIT[s]+'</small></i></span><span class="b"></span></span></span>'}
@@ -229,11 +365,14 @@ function apply(v){
   if(curKind()===R.kind)render()}
 
 /* ---------------- Rendu ---------------- */
+let preloaded=false;
+function preloadCards(){if(preloaded)return;preloaded=true;const go=()=>{for(const r of '23456789TJQKA')for(const s of 'SHDC'){const i=new Image();i.src='cartes/'+r+s+'.webp'}};setTimeout(()=>{if(window.requestIdleCallback)requestIdleCallback(go);else go()},300)}
 function render(){
   const k=curKind();if(!k)return;const b=body(k);if(!b)return;
   document.body.classList.toggle('kcon',!!(R&&R.kind===k&&R.v&&R.v.status==='playing'));
   if(!R||R.kind!==k){renderMenu(k);return}
-  const v=R.v;if(!v)return;
+  const v=R.v;if(!v)return;preloadCards();
+  if(v.kind==='pk'&&R.raiseOpen&&!(v.turn>=0&&v.players[v.turn]&&isMe(v.players[v.turn].id)))R.raiseOpen=false;
   if(v.status==='lobby')return renderLobby();
   if(v.status==='finished')return renderEnd();
   const old=snap();
@@ -242,22 +381,27 @@ function render(){
   fx(old)}
 function size(){
   const room=$('kcRoom');if(!room)return;
-  const top=room.getBoundingClientRect().top+window.scrollY,W=room.clientWidth,phone=W<700;
-  const H=phone?Math.max(560,window.innerHeight-top-12):Math.max(480,Math.min(window.innerHeight-top-12,W*.82,900));
-  room.style.height=H+'px';room.style.setProperty('--u',(phone?Math.min(W*1.7,1.2*H):Math.min(W,1.55*H))/100+'px')}
+  const W=room.clientWidth,phone=W<700,H=room.clientHeight||window.innerHeight;room.style.setProperty('--u',(phone?Math.min(W*1.7,1.2*H):Math.min(W,1.55*H))/100+'px')}
 window.addEventListener('resize',()=>{if(R&&R.v&&R.v.status==='playing'&&curKind()===R.kind)size()});
 /* positions des joueurs autour de la table (en % de la salle) */
 function seatsBJ(n){const rx=window.innerWidth<700?34:41,out=[];for(let j=0;j<n;j++){const t=n===1?.5:j/(n-1),a=(160-t*140)*Math.PI/180;out.push([50+rx*Math.cos(a),33+36*Math.sin(a)])}return out}
-function seatsPK(n){const rx=window.innerWidth<700?33:42,out=[];for(let j=0;j<n;j++){const a=(90+j*360/n)*Math.PI/180;out.push([50+rx*Math.cos(a),j===0?70:45+31*Math.sin(a)])}return out}
+/* poker : vraie table ovale ; toi en bas au centre, les autres autour (dans le sens du jeu : à gauche, en haut, à droite) */
+const PK_SLOTS=[[28,76],[7.5,50],[12,23],[31,12.5],[69,12.5],[88,23],[92.5,50],[72,76]];
+const PK_PICK={1:[3],2:[2,5],3:[1,3,6],4:[1,3,4,6],5:[1,2,3,5,6],6:[0,1,3,4,6,7],7:[0,1,2,3,5,6,7]};
+const PK_CTR=[50,46];
+function seatsPK(n){return[[50,77]].concat((PK_PICK[n-1]||[]).map(k=>PK_SLOTS[k]))}
 const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
 function betPos(v,i){ // où se posent les jetons misés : devant le joueur, vers le centre (à droite de mes cartes pour moi)
   const n=v.players.length,mi=Math.max(0,v.players.findIndex(p=>isMe(p.id))),s=seatsPK(n)[(i-mi+n)%n];
-  return i===mi?[s[0]+12,s[1]-3]:lerp(s,[50,44],.42)}
+  return i===mi?[50,62]:lerp(s,PK_CTR,.5)}
 function infoHTML(v,txt){
   const myT=v.kind==='bj'?(v.turn&&isMe(v.turn.u)):(v.turn>=0&&v.players[v.turn]&&isMe(v.players[v.turn].id));
   return'<div class="kc-info"><span class="pill">'+txt+'</span>'+(myT?'<span class="pill me">À toi de jouer</span>':'')+'</div>'+
-    '<div class="kc-util"><button class="btn alt sm" data-kc="quit">Quitter la table</button></div>'+
+    '<div class="kc-util">'+(document.fullscreenEnabled?'<button class="btn alt sm ic" data-kc="fs" title="Plein écran du navigateur (touche E)">'+fsIcon()+'</button>':'')+'<button class="btn alt sm" data-kc="quit">Quitter la table</button></div>'+
     '<div class="kc-logs">'+v.log.slice().reverse().map(e=>{const t=line(v,e);return t?'<div>'+t+'</div>':''}).join('').slice(0,4000)+'</div>'}
+function fsIcon(){const on=!!document.fullscreenElement;return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(on?'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>':'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')+'</svg>'}
+function toggleFs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+document.addEventListener('fullscreenchange',()=>{const b=document.querySelector('#kcRoom [data-kc="fs"]');if(b)b.innerHTML=fsIcon();setTimeout(()=>{if($('kcRoom'))size()},60)});
 function nm(v,u){if(isMe(u))return'Toi';const p=v.players.find(x=>x.id===u);return p?esc(p.name):'?'}
 function line(v,e){
   const w=nm(v,e.u);
@@ -303,15 +447,19 @@ function bjCtl(v){
     if(mp.out)h='<div class="msg">Tu n’as plus assez de jetons : tu regardes la fin de la partie.</div>';
     else if(mp.bet)h='<div class="msg">Mise posée : <b>'+fmt(mp.bet)+'</b>. On attend les autres joueurs…</div>';
     else{const pend=R.pend||0;
-      h='<div class="msg">Place ta mise · <b id="kcPend">'+fmt(pend)+'</b> · il reste <b data-left>'+Math.ceil(left())+'</b> s</div><div class="kc-pick">'+
-        [10,25,100,500].map(c=>'<button type="button" data-kc="chip" data-v="'+c+'"'+(pend+c>mp.chips?' disabled':'')+'><i class="kc-chip" style="--cc:'+chipCol(c)+'">'+c+'</i></button>').join('')+'</div>'+
-        '<div class="row"><button class="btn alt" data-kc="clear"'+(pend?'':' disabled')+'>Effacer</button>'+(lastBet<=mp.chips?'<button class="btn alt" data-kc="same">Même mise ('+fmt(lastBet)+')</button>':'')+'<button class="btn go" data-kc="bet"'+(pend>=10?'':' disabled')+'>Miser '+fmt(pend)+'</button></div>'}}
+      h='<div class="kc-bar"><i class="kc-tbar" data-tbar></i><span class="kc-tip"><span>Ta mise <b id="kcPend">'+fmt(pend)+'</b></span><small><b data-left>'+Math.ceil(left())+'</b> s</small></span>'+
+        '<div class="kc-pick">'+[10,25,100,500].map(c=>'<button type="button" data-kc="chip" data-v="'+c+'"'+(pend+c>mp.chips?' disabled':'')+' aria-label="Ajouter '+c+'"><i class="kc-chip" style="--cc:'+chipCol(c)+'">'+c+'</i></button>').join('')+'</div>'+
+        '<button class="kc-a alt" data-kc="clear"'+(pend?'':' disabled')+'>'+IC.fold+'<b>Effacer</b></button>'+
+        (lastBet<=mp.chips?'<button class="kc-a call" data-kc="same">'+IC.again+'<b>Même mise '+fmt(lastBet)+'</b><small>M</small></button>':'')+
+        '<button class="kc-a raise" data-kc="bet"'+(pend>=10?'':' disabled')+'>'+IC.call+'<b>Miser '+fmt(pend)+'</b><small>Entrée</small></button></div>'}}
   else if(v.phase==='play'&&v.turn&&isMe(v.turn.u)){
     const hd=mp.hands[v.turn.h],val=E.bjVal(hd.cards).t,two=hd.cards.length===2;
     const canD=two&&mp.chips>=hd.bet,canS=two&&mp.hands.length===1&&E.bjVal([hd.cards[0]]).t===E.bjVal([hd.cards[1]]).t&&mp.chips>=hd.bet;
-    h='<div class="msg">'+(mp.hands.length>1?'Main '+(v.turn.h+1)+' · ':'')+'Tu as <b>'+val+'</b> · il reste <b data-left>'+Math.ceil(left())+'</b> s</div><div class="row">'+
-      '<button class="btn go" data-kc="hit">Tirer</button><button class="btn" data-kc="stand">Rester</button>'+
-      (canD?'<button class="btn alt" data-kc="double">Doubler</button>':'')+(canS?'<button class="btn alt" data-kc="split">Séparer</button>':'')+'</div>'}
+    h='<div class="kc-bar"><i class="kc-tbar" data-tbar></i><span class="kc-tip"><span>'+(mp.hands.length>1?'Main '+(v.turn.h+1)+' · ':'')+'Tu as <b>'+val+'</b></span><small><b data-left>'+Math.ceil(left())+'</b> s</small></span>'+
+      '<button class="kc-a raise" data-kc="hit">'+IC.plus+'<b>Tirer</b><small>H</small></button>'+
+      '<button class="kc-a call" data-kc="stand">'+IC.stop+'<b>Rester</b><small>R</small></button>'+
+      (canD?'<button class="kc-a violet" data-kc="double">'+IC.dbl+'<b>Doubler</b><small>D</small></button>':'')+
+      (canS?'<button class="kc-a alt" data-kc="split">'+IC.split+'<b>Séparer</b><small>S</small></button>':'')+'</div>'}
   else if(v.phase==='play'&&v.turn){const p=v.players.find(x=>x.id===v.turn.u);h='<div class="msg">Tour de <b>'+esc(p?p.name:'?')+'</b></div>'}
   else if(v.phase==='deal')h='<div class="msg">Le croupier distribue…</div>';
   else if(v.phase==='dealer')h='<div class="msg">Le croupier retourne sa carte…</div>';
@@ -320,56 +468,89 @@ function bjCtl(v){
 
 /* --- Poker --- */
 function pkHTML(v){
-  const n=v.players.length,mi=Math.max(0,v.players.findIndex(p=>isMe(p.id))),pos=seatsPK(n),ctr=[50,44];
+  const n=v.players.length,mi=Math.max(0,v.players.findIndex(p=>isMe(p.id))),pos=seatsPK(n),ctr=PK_CTR;
   const at=i=>pos[(i-mi+n)%n];
   const sd=v.phase==='showdown'&&v.show,win=new Set(sd?[].concat(...v.show.wins.map(w=>w.u)):[]);
   const bestC=new Set();if(sd&&!v.show.alone)v.show.wins.forEach(w=>w.u.forEach(u=>{const r=v.show.res[u];if(r)r.cards.forEach(c=>bestC.add(c))}));
-  let h='<div class="kc-felt"></div>'+infoHTML(v,'Poker · main '+v.hand+' · blindes '+v.sb+'/'+v.bb);
-  h+='<div class="kc-x kc-deck" style="left:50%;top:28%" id="kcDeck">'+card(null)+'</div>';
-  h+='<div class="kc-x" style="left:50%;top:42%;--cw:calc(var(--u)*6.4)"><div class="kc-slots">'+[0,1,2,3,4].map(i=>v.board[i]?card(v.board[i],'b'+i,sd&&!v.show.alone?(bestC.has(v.board[i])?'hi':'lo'):''):'<span class="kc-slot"></span>').join('')+'</div></div>';
-  h+='<div class="kc-x kc-pot" style="left:50%;top:57%" id="kcPot">'+(v.pot?stack(v.pot)+'<b>Pot : '+fmt(v.pot)+'</b>':'')+'</div>';
-  const bp=v.btn>=0?lerp(at(v.btn),ctr,.3):null;
-  if(bp)h+='<span class="kc-btn" style="left:'+(bp[0]+(isMe(v.players[v.btn].id)?-9:6)).toFixed(1)+'%;top:'+bp[1].toFixed(1)+'%" title="Donneur">D</span>';
+  let h='<div class="kc-felt"><i class="kc-line"></i><span class="kc-logo">Kuroven · Texas Hold’em</span></div>'+infoHTML(v,'Poker · main '+v.hand+' · blindes '+v.sb+'/'+v.bb);
+  h+='<div class="kc-croup">'+croupHTML()+'</div>';
+  h+='<div class="kc-x kc-deck" style="left:59%;top:19%" id="kcDeck">'+card(null)+'</div>';
+  h+='<div class="kc-x kc-pot" style="left:50%;top:30.5%" id="kcPot">'+(v.pot?stack(v.pot)+'<b>Pot : '+fmt(v.pot)+'</b>':'')+'</div>';
+  h+='<div class="kc-x" style="left:50%;top:'+ctr[1]+'%;--cw:calc(var(--u)*6.2)"><div class="kc-slots">'+[0,1,2,3,4].map(i=>v.board[i]?card(v.board[i],'b'+i,sd&&!v.show.alone?(bestC.has(v.board[i])?'hi':'lo'):''):'<span class="kc-slot"></span>').join('')+'</div></div>';
+  const mp=v.players[mi];
+  if(mp&&!mp.folded&&mp.cards&&mp.cards[0]&&v.board.length>=3&&!sd){const b=E.best(mp.cards.concat(v.board));if(b&&b.name)h+='<div class="kc-x kc-mine" style="left:50%;top:55.5%">'+esc(b.name)+'</div>'}
+  const bp=v.btn>=0?lerp(at(v.btn),ctr,.36):null;
+  if(bp)h+='<span class="kc-btn" style="left:'+(bp[0]+(isMe(v.players[v.btn].id)?-8:4)).toFixed(1)+'%;top:'+bp[1].toFixed(1)+'%" title="Donneur">D</span>';
   v.players.forEach((p,i)=>{
     const [x,y]=at(i),cur=v.turn===i,mine=isMe(p.id),bpos=betPos(v,i);
     const r=sd&&v.show.res&&v.show.res[p.id];
     const cards=p.n?p.cards.map((c,ci)=>card(c,'s'+i+'c'+ci,sd&&!v.show.alone&&!p.folded?(c&&bestC.has(c)?'hi':'lo'):'')).join(''):'';
+    const cp=mine?[x+10.5,y]:lerp([x,y],ctr,.3);
+    if(cards)h+='<div class="kc-x kc-pc'+(mine?' me':'')+(p.folded?(mine?' fold':' gone'):'')+'" data-seat="'+i+'" style="left:'+cp[0].toFixed(1)+'%;top:'+cp[1].toFixed(1)+'%;--cw:calc(var(--u)*'+(mine?6.6:3.7)+')">'+cards+'</div>';
     const lastT={fold:'Couché',check:'Parole',call:'Suit',raise:'Relance',allin:'Tapis',sb:'Petite blinde',bb:'Grosse blinde'}[p.last]||'';
-    h+='<div class="kc-x kc-seat'+(cur?' cur':'')+(mine?' me':'')+(p.folded?' fold':'')+(p.out?' out':'')+(win.has(p.id)?' winner':'')+'" data-seat="'+i+'" data-pid="'+esc(p.id)+'" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%;--cw:calc(var(--u)*'+(mine?7:5)+')">'+
-      '<div class="kc-row'+(mine?' wide':'')+'">'+cards+'</div>'+
-      '<div class="kc-pl"><span class="kc-ring'+(cur?' on':'')+'" data-ring="'+esc(p.id)+'">'+ava(p)+'</span><div class="g"><b>'+(mine?'Toi':esc(p.name))+'</b><small>'+(p.out&&!p.chips?'Éliminé':fmt(p.chips)+' jetons')+'</small></div></div>'+
-      (r?'<span class="kc-tag'+(win.has(p.id)?' w':'')+'">'+esc(r.name)+'</span>':lastT&&!p.out?'<span class="kc-tag'+(p.last==='allin'?' l':p.last==='fold'?'':' a')+'">'+lastT+'</span>':'')+'</div>';
+    const act=r?'<span class="kc-act'+(win.has(p.id)?' w':'')+'">'+esc(r.name)+'</span>':lastT&&!p.out?'<span class="kc-act'+(p.last==='allin'?' l':p.last==='fold'?' f':'')+'">'+lastT+'</span>':'';
+    h+='<div class="kc-x kc-seat kc-ps'+(cur?' cur':'')+(mine?' me':'')+(p.folded?' fold':'')+(p.out?' out':'')+(win.has(p.id)?' winner':'')+'" data-seat="'+i+'" data-pid="'+esc(p.id)+'" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%">'+
+      '<div class="kc-pl"><b class="nm">'+(mine?'Toi':esc(p.name))+'</b><span class="kc-ring'+(cur?' on':'')+'" data-ring="'+esc(p.id)+'">'+ava(p)+'</span>'+
+      '<small class="ch">'+(p.out&&!p.chips?'Éliminé':fmt(p.chips))+'</small></div>'+act+'</div>';
     if(p.bet)h+='<div class="kc-x kc-bet" data-bet="'+i+'" style="left:'+bpos[0].toFixed(1)+'%;top:'+bpos[1].toFixed(1)+'%">'+stack(p.bet)+'<b>'+fmt(p.bet)+'</b></div>'});
+  h+='<div class="kc-rot"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="20" height="36" rx="4"/><path d="M6 30a18 18 0 0 0 12 12M42 18A18 18 0 0 0 30 6"/></svg><b>Tourne ton téléphone</b><span>Le poker se joue en mode paysage.</span>'+(document.fullscreenEnabled?'<button class="btn go" data-kc="land">Plein écran en paysage</button>':'')+'</div>';
   return h+pkCtl(v)}
+/* croupière (image fournie par paaizen) : petite, en retrait, les bras posés sur le rebord de la table */
+const CROUP_IMG='casino/croupiere.webp';
+function croupHTML(){
+  if(CROUP_IMG)return'<img class="kc-dimg" src="'+CROUP_IMG+'" alt="" draggable="false">';
+  return'<span class="kc-cimg"><svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="38" r="19" fill="#ffffff2e"/><path d="M12 110c2-27 18-41 38-41s36 14 38 41z" fill="#ffffff2e"/><path d="M40 80l10 7 10-7-10 18z" fill="#ffffff55"/></svg></span>'}
+const IC={
+  fold:'<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>',
+  call:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  raise:'<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  allin:'<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  stop:'<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>',
+  dbl:'<svg viewBox="0 0 24 24"><path d="M7 17V9l5-5 5 5v8M7 13l5-5 5 5"/></svg>',
+  split:'<svg viewBox="0 0 24 24"><path d="M12 20v-7M12 13 6 6M12 13l6-7M6 6v4M6 6h4M18 6v4M18 6h-4"/></svg>',
+  again:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>'};
 function pkCtl(v){
-  const mi=v.players.findIndex(p=>isMe(p.id)),mp=v.players[mi];let h='';
+  const mi=v.players.findIndex(p=>isMe(p.id)),mp=v.players[mi];let h='',pop='';
   if(!mp)return'<div class="kc-ctl"><div class="msg">Tu regardes la partie.</div></div>';
   if(v.phase==='showdown'){
     const w=v.show.wins[0],names=[].concat(...v.show.wins.map(x=>x.u)).filter((u,i,a)=>a.indexOf(u)===i);
     h='<div class="msg">'+(names.includes(mp.id)?'Tu remportes <b>+'+fmt(mp.win)+'</b>':names.map(u=>nm(v,u)).join(' et ')+' remporte le pot')+(w&&w.name?' · '+esc(w.name):'')+'</div>'}
   else if(v.turn===mi){
-    const call=v.cur-mp.bet,maxTo=mp.bet+mp.chips,minTo=Math.min(maxTo,v.cur+v.minr),pot=v.pot;
-    const half=Math.min(maxTo,Math.max(minTo,v.cur+Math.round(pot/2/10)*10)),full=Math.min(maxTo,Math.max(minTo,v.cur+pot));
-    R.raiseTo=Math.min(maxTo,Math.max(minTo,R.raiseTo||minTo));
-    h='<div class="msg">'+(call>0?'À suivre : <b>'+fmt(Math.min(call,mp.chips))+'</b>':'Personne n’a misé')+' · il reste <b data-left>'+Math.ceil(left())+'</b> s</div>'+
-      (maxTo>v.cur&&mp.chips>call?'<div class="kc-raise"><span>Relance à</span><input type="range" id="kcRange" min="'+minTo+'" max="'+maxTo+'" step="'+(v.bb>=20?10:5)+'" value="'+R.raiseTo+'"><b id="kcRv">'+fmt(R.raiseTo)+'</b>'+
-        '<button type="button" data-kc="rset" data-v="'+minTo+'">Min</button><button type="button" data-kc="rset" data-v="'+half+'">½ pot</button><button type="button" data-kc="rset" data-v="'+full+'">Pot</button></div>':'')+
-      '<div class="row"><button class="btn red" data-kc="fold">Se coucher</button>'+(call>0?'<button class="btn" data-kc="call">'+(call>=mp.chips?'Suivre (tapis)':'Suivre '+fmt(call))+'</button>':'<button class="btn" data-kc="check">Parole</button>')+
-      (maxTo>v.cur&&mp.chips>call?'<button class="btn go" data-kc="raise">'+(call>0?'Relancer':'Miser')+'</button>':'')+(mp.chips>0?'<button class="btn alt" data-kc="allin">Tapis ('+fmt(mp.chips)+')</button>':'')+'</div>'}
+    const call=v.cur-mp.bet,maxTo=mp.bet+mp.chips,minTo=Math.min(maxTo,v.cur+v.minr),pot=v.pot,canR=maxTo>v.cur&&mp.chips>call;
+    const r10=x=>Math.round(x/10)*10,clamp=x=>Math.min(maxTo,Math.max(minTo,x));
+    R.raiseTo=clamp(R.raiseTo||minTo);
+    const ra=canR&&R.raiseOpen;
+    // fenêtre de relance
+    if(ra){
+      const opts=[['Min',minTo],['½ pot',clamp(v.cur+r10(pot/2))],['¾ pot',clamp(v.cur+r10(pot*.75))],['Pot',clamp(v.cur+pot)],['Tapis',maxTo]];
+      pop='<div class="kc-rpop" role="dialog" aria-label="Relance"><div class="hd"><span>'+(call>0?'Relancer à':'Miser')+'</span><b id="kcRv">'+fmt(R.raiseTo)+'</b></div>'+
+        '<input type="range" id="kcRange" min="'+minTo+'" max="'+maxTo+'" step="'+(v.bb>=20?10:5)+'" value="'+R.raiseTo+'" aria-label="Montant">'+
+        '<div class="pre">'+(()=>{let done=false;return opts.map(o=>{const on=!done&&o[1]===R.raiseTo;if(on)done=true;return'<button type="button" data-kc="rset" data-v="'+o[1]+'"'+(on?' class="on"':'')+'>'+o[0]+'</button>'}).join('')})()+'</div>'+
+        '<div class="ft"><button type="button" class="no" data-kc="rclose">Annuler <small>Échap</small></button><button type="button" class="ok" data-kc="raise">Confirmer <small>Entrée</small></button></div></div>'}
+    h+='<div class="kc-bar"><i class="kc-tbar" data-tbar></i>'+
+      '<span class="kc-tip"><span>'+(call>0?'À suivre <b>'+fmt(Math.min(call,mp.chips))+'</b>':'Personne n’a misé')+'</span><small><b data-left>'+Math.ceil(left())+'</b> s</small></span>'+
+      '<button class="kc-a fold" data-kc="fold">'+IC.fold+'<b>Se coucher</b><small>F</small></button>'+
+      (call>0?'<button class="kc-a call" data-kc="call">'+IC.call+'<b>'+(call>=mp.chips?'Suivre · tapis':'Suivre '+fmt(call))+'</b><small>C</small></button>'
+             :'<button class="kc-a call" data-kc="check">'+IC.call+'<b>Parole</b><small>P</small></button>')+
+      (canR?'<button class="kc-a raise'+(ra?' on':'')+'" data-kc="'+(ra?'rclose':'ropen')+'">'+IC.raise+'<b>'+(call>0?'Relancer':'Miser')+'</b><small>R</small></button>'
+           :(mp.chips>call?'':'<button class="kc-a raise" data-kc="allin">'+IC.allin+'<b>Tapis '+fmt(mp.chips)+'</b><small>T</small></button>'))+
+      '</div>'}
   else if(mp.out&&!mp.chips)h='<div class="msg">Tu es éliminé : tu regardes la fin de la partie.</div>';
   else if(mp.folded)h='<div class="msg">Tu t’es couché pour cette main.</div>';
   else if(v.turn>=0){const p=v.players[v.turn];h='<div class="msg">Tour de <b>'+esc(p?p.name:'?')+'</b>'+(mp.allin?' · tu es à tapis':'')+'</div>'}
   else h='<div class="msg">Les cartes sont dévoilées…</div>';
-  return'<div class="kc-ctl">'+h+'</div>'}
+  return pop+'<div class="kc-ctl">'+h+'</div>'}
 function bindCtl(){
-  const r=$('kcRange');if(r)r.oninput=()=>{R.raiseTo=+r.value;$('kcRv').textContent=fmt(r.value)}}
+  const r=$('kcRange');if(r)r.oninput=()=>{R.raiseTo=+r.value;$('kcRv').textContent=fmt(r.value);let done=false;document.querySelectorAll('#kcRoom .kc-rpop .pre button').forEach(b=>{const on=!done&&+b.dataset.v===R.raiseTo;if(on)done=true;b.classList.toggle('on',on)})}}
 
 /* --- minuteur : l'anneau autour de la photo se vide --- */
 function clock(){
   if(!R||!R.v||R.v.status!=='playing'||curKind()!==R.kind)return;
   const v=R.v,l=left(),tot=v.kind==='bj'?(v.phase==='bet'?E.BJ.T_BET:E.BJ.T_TURN)/1000:E.PK.T_TURN/1000;
   document.querySelectorAll('#kcRoom .kc-ring.on').forEach(el=>{el.style.setProperty('--p',Math.max(0,Math.min(100,l/tot*100)).toFixed(1)+'%');el.classList.toggle('low',l<6)});
-  document.querySelectorAll('#kcRoom [data-left]').forEach(el=>{el.textContent=Math.ceil(l)})}
+  document.querySelectorAll('#kcRoom [data-left]').forEach(el=>{el.textContent=Math.ceil(l)});
+  document.querySelectorAll('#kcRoom [data-tbar]').forEach(el=>{el.style.transform='scaleX('+Math.max(0,Math.min(1,l/tot)).toFixed(3)+')';el.classList.toggle('low',l<6)})}
 
 /* ---------------- Animations (comme Ma Vie) ---------------- */
 function snap(){ // ce qui était affiché avant la mise à jour
@@ -448,11 +629,26 @@ async function fx(old){
       p0.players.forEach((q,i)=>{if(!q.bet)return;const bp=betPos(v,i);
         const rr=room.getBoundingClientRect(),from={x:rr.left+rr.width*bp[0]/100,y:rr.top+rr.height*bp[1]/100,w:0,h:0};
         if(to)fly(stack(q.bet),from,to,{chip:true,u,rot:0,dur:520})})}}
+  // 3 bis. poker : cartes jetées quand on se couche, pot qui défile
+  if(v.kind==='pk'&&p0&&p0.status==='playing'&&p0.hand===v.hand){
+    const potEl=$('kcPot'),to=pt(potEl);
+    v.players.forEach((p,i)=>{const q=p0.players.find(x=>x.id===p.id);if(!q||q.folded||!p.folded)return;
+      const el=room.querySelector('.kc-pc[data-seat="'+i+'"]'),from=pt(el);if(!from||!to)return;
+      const w=from.w/1.7,h=from.h,dst={x:to.x+(Math.random()*30-15),y:to.y+(Math.random()*16-8),w,h};
+      fly(card(null),{x:from.x-w*.35,y:from.y},dst,{u,dur:520,rot:Math.random()*40-20}).then(()=>{});
+      fly(card(null),{x:from.x+w*.35,y:from.y},dst,{u,dur:560,delay:60,rot:Math.random()*40-20}).then(()=>{})});
+    const pb=potEl&&potEl.querySelector('b');
+    if(pb&&p0.pot!==v.pot&&!reduce()){const a=p0.pot||0,z=v.pot,t0=performance.now();
+      const step=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);if(!pb.isConnected)return;pb.textContent='Pot : '+fmt(a+(z-a)*e);if(k<1)requestAnimationFrame(step)};
+      pb.textContent='Pot : '+fmt(a);requestAnimationFrame(step)}}
   // 4. actions des joueurs : petite bulle au-dessus de leur place
   const news=v.log.filter(e=>e.n>R.seen);R.seen=v.log.length?v.log[v.log.length-1].n:R.seen;
   if(p0&&p0.status==='playing')news.forEach(e=>{
     const t={hit:'Tire',stand:'Reste',double:'Double !',split:'Sépare !',check:'Parole',fold:'Se couche',call:'Suit',raise:'Relance à '+fmt(e.v),allin:'Tapis !'}[e.a];
-    if(!t||!e.u)return;const s=room.querySelector('[data-pid="'+CSS.escape(e.u)+'"] .kc-pl');if(s)toast(s,t,e.a==='allin'||e.a==='fold'?'bad':'')})}
+    if(!t||!e.u)return;const s=room.querySelector('[data-pid="'+CSS.escape(e.u)+'"] .kc-pl');if(s)toast(s,t,e.a==='allin'||e.a==='fold'?'bad':'');
+    if(e.a==='allin'&&v.kind==='pk'&&!reduce()){const r=room.getBoundingClientRect(),d=document.createElement('div');d.className='kc-vig';
+      d.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;--u:'+u+'px';FX().appendChild(d);setTimeout(()=>d.remove(),1600);
+      if(s)pulse(s.closest('.kc-seat'),'hit')}})}
 
 /* ---------------- Écrans hors table ---------------- */
 function renderMenu(k){
@@ -509,9 +705,11 @@ async function tableAct(a,b){
   if(!R)return;const k=R.kind;
   try{
     switch(a){
+      case 'fs':toggleFs();return;
+      case 'land':try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}return;
       case 'quit':
         if(R.v&&R.v.status==='playing'&&Date.now()-(tableAct.q||0)>4000){tableAct.q=Date.now();b.textContent='Confirmer : quitter ?';return}
-        tableAct.q=0;if(R.mode==='online'){try{await call('leave',{id:R.id})}catch(e){}}stop();MV[k]='menu';render();return;
+        tableAct.q=0;if(document.fullscreenElement)try{document.exitFullscreen()}catch(e){}if(R.mode==='online'){try{await call('leave',{id:R.id})}catch(e){}}stop();MV[k]='menu';render();return;
       case 'again':MV[k]='menu';startLocal(k);return;
       case 'start':{const d=await call('start',{id:R.id});apply(d.view);return}
       case 'addbot':{const d=await call('addbot',{id:R.id});apply(d.view);return}
@@ -520,8 +718,10 @@ async function tableAct(a,b){
       case 'clear':R.pend=0;R.key='';render();return;
       case 'same':R.pend=lastBet;R.key='';render();return;
       case 'bet':{const v=R.pend;if(v<10)return;lastBet=v;R.pend=0;await act('bet',v);return}
-      case 'rset':R.raiseTo=+b.dataset.v;{const r=$('kcRange');if(r){r.value=R.raiseTo;$('kcRv').textContent=fmt(R.raiseTo)}}return;
-      case 'raise':{const v=R.v,mp=v.players.find(p=>isMe(p.id));const to=R.raiseTo;R.raiseTo=0;await act(to>=mp.bet+mp.chips?'allin':'raise',to);return}
+      case 'rset':R.raiseTo=+b.dataset.v;{const r=$('kcRange');if(r){r.value=R.raiseTo;$('kcRv').textContent=fmt(R.raiseTo)}document.querySelectorAll('#kcRoom .kc-rpop .pre button').forEach(x=>x.classList.toggle('on',x===b))}return;
+      case 'ropen':R.raiseOpen=true;R.key='';render();return;
+      case 'rclose':R.raiseOpen=false;R.key='';render();return;
+      case 'raise':{const v=R.v,mp=v.players.find(p=>isMe(p.id));const to=R.raiseTo;R.raiseTo=0;R.raiseOpen=false;await act(to>=mp.bet+mp.chips?'allin':'raise',to);return}
       default:await act(a)}}
   catch(e){say(k,e.message||String(e))}}
 document.addEventListener('click',e=>{
@@ -532,7 +732,9 @@ document.addEventListener('click',e=>{
   return tableAct(a,b)});
 document.addEventListener('keydown',e=>{ // raccourcis clavier pendant ton tour
   if(!R||!R.v||R.v.status!=='playing'||curKind()!==R.kind||/input|textarea/i.test((e.target.tagName||'')))return;
-  const m={bj:{h:'hit',r:'stand',d:'double',s:'split'},pk:{c:'call',p:'check',f:'fold',r:'raise'}}[R.kind];const a=m[e.key.toLowerCase()];if(!a)return;
+  if(R.kind==='pk'&&R.raiseOpen){if(e.key==='Escape'){e.preventDefault();tableAct('rclose');return}if(e.key==='Enter'){const ok=document.querySelector('#kcRoom [data-kc="raise"]');if(ok){e.preventDefault();ok.click()}return}}
+  if(R.kind==='bj'&&R.v.phase==='bet'){const k=e.key.toLowerCase();const t=k==='m'?'same':e.key==='Enter'?'bet':'';if(t){const b=document.querySelector('#kcRoom [data-kc="'+t+'"]');if(b&&!b.disabled){e.preventDefault();b.click()}return}}
+  const m={bj:{h:'hit',r:'stand',d:'double',s:'split'},pk:{c:'call',p:'check',f:'fold',r:'ropen',t:'allin'}}[R.kind];if(e.key.toLowerCase()==='e'&&!e.ctrlKey&&!e.metaKey&&document.fullscreenEnabled){e.preventDefault();toggleFs();return}const a=m[e.key.toLowerCase()];if(!a)return;
   const btn=document.querySelector('#kcRoom [data-kc="'+a+'"]');if(btn&&!btn.disabled){e.preventDefault();btn.click()}});
 
 /* ---------------- Interface avec index.html ---------------- */

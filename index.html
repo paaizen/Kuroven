@@ -1811,7 +1811,7 @@ if(v!=='rc'){try{au.pause()}catch(e){}if(ron&&ron.done)ronDetach();if(lc){lc=nul
 curView=v;document.querySelectorAll('main').forEach(m=>m.hidden=m.id!=='v-'+v);mhShow(v);
 if(v==='ttt'){if(!onl)start();else{draw();if(!over)timer()}}else{if(!onl)over=true;clearInterval(tm)}
 if(v!=='at'){atStop();if(aon&&aon.done)aonDetach()}else atEnter();if(v==='hl')hlStart();if(v==='gs')gsNext();clearInterval(dtTm);if(v==='bt')btNext();if(v==='dt')dtReset();
-if(v==='rc')rcEnter();if(v==='rm')rmEnter();if(v==='uc')ucEnter();if(v==='bj'||v==='pk')casEnter(v);if(v==='vie')vieEnter();if(v!=='im'&&window.IM&&IM.leave)IM.leave();if(v==='im')imEnter();if(v!=='cb'&&window.CB&&CB.leave)CB.leave();if(v==='cb')cbEnter();if(v==='ml')renderMl();if(v==='prof')loadProfile(profId);if(v==='fr')loadFriends();if(v==='msg')msEnter();if(v==='lb')loadLb();if(v==='tb')loadTb();
+if(v==='rc')rcEnter();if(v==='rm')rmEnter();if(v==='uc')ucEnter();if(v==='bj'||v==='pk')casEnter(v);else document.body.classList.remove('kcon');if(v==='vie')vieEnter();if(v!=='im'&&window.IM&&IM.leave)IM.leave();if(v==='im')imEnter();if(v!=='cb'&&window.CB&&CB.leave)CB.leave();if(v==='cb')cbEnter();if(v==='ml')renderMl();if(v==='prof')loadProfile(profId);if(v==='fr')loadFriends();if(v==='msg')msEnter();if(v==='lb')loadLb();if(v==='tb')loadTb();
 document.querySelectorAll('.tn button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
 if(v==='home'){homeSide();try{hvHi();hvSync()}catch(e){}}
 updateLive();window.scrollTo(0,0)}
@@ -3639,7 +3639,7 @@ function casEnter(k){
   if(window.KCAS)return KCAS.enter(k);
   b.innerHTML='<p class="sub" style="text-align:center">Chargement…</p>';
   if(!casP){const ld=u=>new Promise((ok,ko)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=ko;document.head.appendChild(x)});
-    casP=ld('casino-engine.js?v=1').then(()=>ld('casino.js?v=1')).then(()=>!!window.KCAS).catch(()=>{casP=null;return false})}
+    casP=ld('casino-engine.js?v=1').then(()=>ld('casino.js?v=28')).then(()=>!!window.KCAS).catch(()=>{casP=null;return false})}
   casP.then(o=>{if(curView!==k)return;if(o)KCAS.enter(k);else b.innerHTML='<p class="sub" style="text-align:center">Impossible de charger le jeu (fichiers casino manquants ?).</p>'})}
 let vieArtP=null;
 function vieArt(){

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 145" preserveAspectRatio="none">
+  <!-- Dos des cartes Kuroven, style gravure une couleur. Dessin original.
+       Utilisé comme masque : opaque = l'encre (couleur choisie dans Ma Vie), transparent = le papier.
+       Les traits blancs dans l'encre sont faits avec des masques internes (noir = papier). -->
+  <defs>
+    <!-- treillis (traits « papier ») -->
+    <pattern id="lat" width="2.6" height="2.6" patternUnits="userSpaceOnUse" x="13" y="13">
+      <path d="M-.1-.1 2.7 2.7M2.7-.1-.1 2.7" stroke="#000" stroke-width=".3"/>
+      <circle cx="1.3" cy="1.3" r=".3"/>
+    </pattern>
+    <!-- quatre-feuilles de la bordure (traits « papier ») -->
+    <pattern id="qf" width="4" height="4" patternUnits="userSpaceOnUse" x="2" y="2">
+      <g fill="none" stroke="#000" stroke-width=".34">
+        <circle cx="2" cy="1.1" r=".85"/><circle cx="2" cy="2.9" r=".85"/><circle cx="1.1" cy="2" r=".85"/><circle cx="2.9" cy="2" r=".85"/>
+      </g>
+      <circle cx="0" cy="0" r=".45"/><circle cx="4" cy="0" r=".45"/><circle cx="0" cy="4" r=".45"/><circle cx="4" cy="4" r=".45"/>
+    </pattern>
+    <path id="pale" d="M0 0C2.2-2.4 5.6-7.6 0-14 1.1-8.4.7-4.2 0 0Z"/>
+    <path id="pointe" d="M0-2 1.2-5.5 0-10.8-1.2-5.5Z"/>
+    <g id="coinP" fill="none" stroke="#000" stroke-width=".6">
+      <circle cx="6" cy="6" r="2.9"/><circle cx="6" cy="6" r="1.1" fill="#000"/>
+      <path d="M6 2v8M2 6h8" stroke-width=".4"/>
+    </g>
+    <g id="fleuron" fill="none" stroke="#000" stroke-width=".6" stroke-linecap="round">
+      <path d="M-9 .5C-6-3.5-2-3.5 0 .5 2-3.5 6-3.5 9 .5"/>
+      <path d="M-11.5 1.8C-8.5 3.2-4.6 2.8-3.2.6M11.5 1.8C8.5 3.2 4.6 2.8 3.2.6"/>
+      <path d="M0 .5V-3.6M-1.5-2.4 0-4.4 1.5-2.4"/>
+      <circle cx="0" cy="2" r="1.1" fill="#000" stroke="none"/>
+    </g>
+
+    <!-- volute de coin (traits « papier », dessinée pour le coin haut-gauche du champ) -->
+    <g id="vol" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 36C14 23 23 14 36 14" stroke-width="1.1"/>
+      <path d="M17 41C15 30 20 22 28 22.5 33 23 33.5 29 29 29.5 26 30 25.4 26.6 27.5 26" stroke-width=".9"/>
+      <path d="M41 17C30 15 22 20 22.5 28" stroke-width=".9"/>
+      <path d="M15.5 47C17 43 20 41.5 23 42M47 15.5C43 17 41.5 20 42 23" stroke-width=".7"/>
+      <path d="M19 19C21.5 16.5 25 16.5 27 18.5 24 19 22 20.5 20.5 23 19 22 18.5 20.5 19 19Z" fill="#000" stroke-width=".4"/>
+      <path d="M30.5 33C33.5 35 36.5 35 38.5 33 36 31.5 33 31.5 30.5 33ZM33 30.5C35 33.5 35 36.5 33 38.5 31.5 36 31.5 33 33 30.5Z" fill="#000" stroke-width=".3"/>
+    </g>
+    <g id="feuille">
+      <path d="M0 0C3.2-3 3.4-8.5 0-13-3.4-8.5-3.2-3 0 0Z" fill="#000"/>
+      <path d="M0-1.5V-11M0-5 1.6-7M0-5-1.6-7M0-8 1.3-9.6M0-8-1.3-9.6" stroke="#fff" stroke-width=".45" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- masque de la bordure : encre avec quatre-feuilles et rosaces en papier -->
+    <mask id="mBord" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="145">
+      <rect width="100" height="145" fill="#fff"/>
+      <rect x="2" y="2" width="96" height="141" fill="url(#qf)"/>
+      <rect x="3.3" y="3.3" width="93.4" height="138.4" rx="1.4" fill="none" stroke="#000" stroke-width=".4"/>
+      <rect x="8.7" y="8.7" width="82.6" height="127.6" fill="none" stroke="#000" stroke-width=".4"/>
+      <g fill="#000"><circle cx="6" cy="6" r="3.6"/><circle cx="94" cy="6" r="3.6"/><circle cx="6" cy="139" r="3.6"/><circle cx="94" cy="139" r="3.6"/></g>
+    </mask>
+    <!-- masque du champ : encre avec treillis papier, réserves pour fleurons et médaillon -->
+    <mask id="mChamp" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="145">
+      <rect width="100" height="145" fill="#fff"/>
+      <rect x="13" y="13" width="74" height="119" fill="url(#lat)"/>
+      <circle cx="50" cy="72.5" r="25.5" fill="#000"/>
+      <ellipse cx="50" cy="25" rx="14" ry="5.6" fill="#000"/>
+      <ellipse cx="50" cy="120" rx="14" ry="5.6" fill="#000"/>
+      <use href="#vol"/>
+      <use href="#vol" transform="translate(100 0) scale(-1 1)"/>
+      <use href="#vol" transform="translate(0 145) scale(1 -1)"/>
+      <use href="#vol" transform="translate(100 145) scale(-1 -1)"/>
+      <g transform="translate(50 72.5)">
+        <use href="#feuille" transform="rotate(45) translate(0 -25)"/><use href="#feuille" transform="rotate(135) translate(0 -25)"/>
+        <use href="#feuille" transform="rotate(225) translate(0 -25)"/><use href="#feuille" transform="rotate(315) translate(0 -25)"/>
+      </g>
+    </mask>
+    <!-- masque du médaillon : disque d'encre, rose des vents et anneaux en papier -->
+    <mask id="mMed" maskUnits="userSpaceOnUse" x="20" y="42" width="60" height="61">
+      <rect x="20" y="42" width="60" height="61" fill="#fff"/>
+      <g transform="translate(50 72.5)">
+        <circle r="19.6" fill="none" stroke="#000" stroke-width=".7"/>
+        <circle r="17.6" fill="none" stroke="#000" stroke-width="2" stroke-dasharray=".42 .9"/>
+        <circle r="15.6" fill="none" stroke="#000" stroke-width=".5"/>
+        <g fill="#000">
+          <use href="#pale"/><use href="#pale" transform="rotate(90)"/><use href="#pale" transform="rotate(180)"/><use href="#pale" transform="rotate(270)"/>
+        </g>
+        <g fill="none" stroke="#000" stroke-width=".5" stroke-linejoin="round">
+          <use href="#pointe" transform="rotate(45)"/><use href="#pointe" transform="rotate(135)"/><use href="#pointe" transform="rotate(225)"/><use href="#pointe" transform="rotate(315)"/>
+        </g>
+        <circle r="3" fill="none" stroke="#000" stroke-width=".7"/>
+        <circle r="1.2" fill="#000"/>
+      </g>
+    </mask>
+  </defs>
+
+  <!-- bordure -->
+  <path d="M2 2H98V143H2ZM10 10V135H90V10Z" fill="#000" fill-rule="evenodd" mask="url(#mBord)"/>
+  <rect x="2" y="2" width="96" height="141" rx="2.2" fill="none" stroke="#000" stroke-width=".8"/>
+  <g transform="translate(0 0)"><use href="#coinP"/></g>
+  <use href="#coinP" transform="translate(88 0)"/>
+  <use href="#coinP" transform="translate(0 133)"/>
+  <use href="#coinP" transform="translate(88 133)"/>
+  <!-- filet entre bordure et champ -->
+  <rect x="11.4" y="11.4" width="77.2" height="122.2" fill="none" stroke="#000" stroke-width=".45"/>
+
+  <!-- champ -->
+  <rect x="13" y="13" width="74" height="119" fill="#000" mask="url(#mChamp)"/>
+  <use href="#fleuron" transform="translate(50 25)"/>
+  <use href="#fleuron" transform="translate(50 120) rotate(180)"/>
+
+  <!-- médaillon -->
+  <circle cx="50" cy="72.5" r="24.2" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="0 2.1" stroke-linecap="round"/>
+  <circle cx="50" cy="72.5" r="21.6" fill="#000" mask="url(#mMed)"/>
+</svg>
