@@ -1,0 +1,4 @@
+Cartes à jouer : « Vector Playing Cards » de Byron Knoll (domaine public),
+via https://github.com/hayeah/playing-cards-assets (dossier svg-cards).
+Converties en WebP 360x523 pour Kuroven. Nom des fichiers : rang + couleur
+(2-9, T=10, J, Q, K, A) + (S=pique, H=coeur, D=carreau, C=trèfle), ex. KH.webp.
